@@ -563,6 +563,7 @@ class FaultNetTransferTrainer(TrainerBase):
                 outputh5.attrs["training_config"] = np.bytes_(
                     json.dumps(self.params_)
                 )
+                outputh5["++info++"].attrs["Model.Name"] = np.asarray([path.splitext(path.basename(outonnx))[0]], dtype=object)
         finally:
             self.model_.to(self.device_)
             for module, training in modes:
